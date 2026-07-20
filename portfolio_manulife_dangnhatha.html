@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dang Nhat Ha — Growth Marketing Specialist | Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --manulife-green: #00A758;
+    --manulife-dark: #003B2B;
+    --manulife-mid: #00693C;
+    --light-green: #E8F7EF;
+    --bg: #F7F9F8;
+    --white: #FFFFFF;
+    --text: #1A2620;
+    --muted: #5A6B62;
+    --border: #D4E6DA;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--manulife-dark);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    border-bottom: 3px solid var(--manulife-green);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-mark {
+    width: 32px; height: 32px; background: var(--manulife-green);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark svg { width: 18px; height: 18px; fill: white; }
+  .nav-name { color: white; font-weight: 600; font-size: 15px; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--manulife-green); }
+
+  /* HERO */
+  .hero { background: var(--manulife-dark); padding: 80px 2rem 70px; position: relative; overflow: hidden; }
+  .hero::after {
+    content: ''; position: absolute; right: -60px; top: -60px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,167,88,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,167,88,0.18); color: var(--manulife-green);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--manulife-green); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.4); } }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.4rem); color: white; line-height: 1.15; margin-bottom: 8px; }
+  .hero h1 span { color: var(--manulife-green); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: 17px; margin-bottom: 36px; font-weight: 300; }
+  .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+  .stat { border-left: 3px solid var(--manulife-green); padding-left: 16px; }
+  .stat-num { font-size: 2rem; font-weight: 700; color: white; line-height: 1; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* LAYOUT */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--manulife-green); margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--manulife-dark); margin-bottom: 36px; line-height: 1.2; }
+
+  /* WHY MANULIFE */
+  .why-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--manulife-green); border-radius: var(--radius); padding: 2rem; }
+  .why-card p { font-size: 16px; line-height: 1.75; color: var(--text); }
+  .why-card p + p { margin-top: 16px; }
+
+  /* PROOF GRID */
+  .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .proof-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .proof-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,59,43,0.1); }
+  .proof-icon { width: 44px; height: 44px; background: var(--light-green); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+  .proof-card h3 { font-size: 14px; font-weight: 600; color: var(--manulife-dark); margin-bottom: 8px; }
+  .proof-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .proof-number { font-size: 2rem; font-weight: 700; color: var(--manulife-green); line-height: 1; margin-bottom: 4px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 36px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -34px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--manulife-green); border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--manulife-green);
+  }
+  .timeline-period { font-size: 11px; font-weight: 600; color: var(--manulife-green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .timeline-role { font-size: 16px; font-weight: 600; color: var(--manulife-dark); }
+  .timeline-company { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li { font-size: 13.5px; color: var(--text); padding: 5px 0 5px 18px; position: relative; line-height: 1.55; }
+  .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--manulife-green); font-weight: 600; }
+
+  /* SKILLS — upgraded layout */
+  .skills-section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .skill-group { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+  .skill-group-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--manulife-green); margin-bottom: 12px; }
+  .skill-tag { display: inline-block; font-size: 12px; font-weight: 500; background: var(--light-green); color: var(--manulife-mid); padding: 4px 10px; border-radius: 20px; margin: 3px 3px 3px 0; }
+  .skill-tag.highlight { background: var(--manulife-green); color: white; }
+
+  /* TOOLS ROW */
+  .tools-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .tool-chip {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 13px; font-weight: 500; color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .tool-chip:hover { border-color: var(--manulife-green); }
+  .tool-chip .tool-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--manulife-green); }
+
+  /* CTA */
+  .cta-section { background: var(--manulife-dark); border-radius: 16px; padding: 48px; text-align: center; margin-bottom: 48px; }
+  .cta-section h2 { font-family: 'Playfair Display', serif; color: white; font-size: 1.8rem; margin-bottom: 12px; }
+  .cta-section p { color: rgba(255,255,255,0.6); margin-bottom: 28px; font-size: 15px; }
+  .cta-btn { display: inline-block; background: var(--manulife-green); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: background 0.2s; }
+  .cta-btn:hover { background: var(--manulife-mid); }
+  .cta-contact { margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.4); }
+
+  footer { text-align: center; padding: 24px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+
+  @media (max-width: 640px) {
+    .hero-stats { gap: 24px; }
+    .skills-section-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 32px 20px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7z"/></svg>
+    </div>
+    <span class="nav-name">Dang Nhat Ha</span>
+  </div>
+  <div class="nav-links">
+    <a href="#why">Why Manulife</a>
+    <a href="#proof">Impact</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Available for immediate hire</div>
+    <h1>Growth Marketing Specialist<br><span>& Website Platform Owner</span></h1>
+    <p class="hero-sub">5 years driving digital performance, website analytics, and SEO-led growth across FMCG, Energy, and Tech</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4.2M</div>
+        <div class="stat-label">Website visits driven<br>Top 3 globally H1 2023</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">200%</div>
+        <div class="stat-label">New-user growth on<br>app & website relaunch</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">147%</div>
+        <div class="stat-label">Digital customer base<br>growth — Schneider Electric</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">125%</div>
+        <div class="stat-label">SEO keyword ranking<br>growth</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY MANULIFE -->
+<section id="why">
+  <div class="container">
+    <p class="section-label">Why I want to join Manulife</p>
+    <h2 class="section-title">Owning the website is owning<br>the first impression.</h2>
+    <div class="why-card">
+      <p>For a brand like Manulife Vietnam, the corporate website isn't just a channel — it's the primary trust-building asset for millions of customers making some of the most important financial decisions of their lives. That's the kind of platform I want to own and improve.</p>
+      <p>I bring hands-on experience in exactly what this role requires: website governance and content lifecycle management, SEO and technical optimisation, performance dashboard development using GA4 and Looker Studio, and cross-functional coordination with Technology, Product, and Marketing teams. I've spearheaded full platform rollouts, built end-to-end analytics tracking, and translated data into business decisions that drove measurable growth. I'm ready to bring that same rigour to Manulife's digital presence at scale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF POINTS -->
+<section id="proof">
+  <div class="container">
+    <p class="section-label">Proof of impact</p>
+    <h2 class="section-title">Results that match the role.</h2>
+    <div class="proof-grid">
+
+      <div class="proof-card">
+        <div class="proof-icon">🚀</div>
+        <div class="proof-number">200%</div>
+        <h3>New-User Growth on App & Website Relaunch</h3>
+        <p>Led go-to-market execution for a full website and mobile app redesign — driving 200% growth in new-user acquisition vs. historical launch performance through CRO and integrated digital campaigns.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-icon">📊</div>
+        <div class="proof-number">4.2M</div>
+        <h3>Website Visits — Top 3 Globally</h3>
+        <p>Implemented SEO and technical optimisation initiatives at Schneider Electric, contributing to 4.2M website visits and Top 3 global ranking in H1 2023.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-icon">🔍</div>
+        <div class="proof-number">125%</div>
+        <h3>SEO Keyword Ranking Growth</h3>
+        <p>Drove 125% growth in keyword rankings through systematic on-page SEO, technical optimisation, and Google Search Console monitoring.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-icon">⚡</div>
+        <div class="proof-number">147%</div>
+        <h3>Digital Customer Base Growth</h3>
+        <p>Spearheaded full website platform rollout at Schneider Electric — built end-to-end analytics tracking, delivered executive dashboards, and grew the active digital customer base by 147%.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-icon">🏛️</div>
+        <div class="proof-number">2,000+</div>
+        <h3>Business Attendees — Flagship Events</h3>
+        <p>Owned digital platform and content governance for Schneider Electric's Innovation Summit (2,000+ attendees) and Innovation Day (70+ business leaders) — coordinating cross-functional delivery across multiple business units.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-icon">💰</div>
+        <div class="proof-number">$50K</div>
+        <h3>Sales Pipeline in One Quarter</h3>
+        <p>Partnered with Sales and Distribution teams on digital customer journeys, contributing to US$50,000 in sales within a single quarter through aligned platform and campaign execution.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Career history</p>
+    <h2 class="section-title">Where the numbers came from.</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-period">Aug 2024 — Present</div>
+        <div class="timeline-role">Growth Marketing — Acquisition Lead</div>
+        <div class="timeline-company">Cryptocurrency Exchange (Remote) · Multi-market</div>
+        <ul class="timeline-bullets">
+          <li>Led go-to-market execution for redesigned website and mobile app, driving <strong>200% growth</strong> in new-user acquisition vs. historical launch benchmarks through CRO and integrated digital campaigns</li>
+          <li>Own digital platform performance across multiple African markets — sustaining <strong>110% YoY new-user growth</strong> and <strong>120% YoY high-value user growth</strong> through GA4-led analytics and campaign optimisation</li>
+          <li>Built executive performance dashboards tracking website, campaign, and customer funnel KPIs — delivering monthly actionable insights to senior leadership</li>
+          <li>Partnered with Product, Engineering, and Design teams to coordinate website enhancements, QA testing, and issue resolution across V4 and V5 application launches</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Aug 2022 — Aug 2024</div>
+        <div class="timeline-role">Marketing Management Trainee</div>
+        <div class="timeline-company">Schneider Electric Vietnam · 3 roles across 2 years</div>
+        <ul class="timeline-bullets">
+          <li><strong>Assistant Media Manager:</strong> Implemented SEO strategies driving <strong>125% keyword growth</strong> and <strong>4.2M website visits</strong> (Top 3 globally H1 2023); built performance dashboards in GA4 and Looker Studio for senior leadership</li>
+          <li><strong>Assistant Brand Manager:</strong> Spearheaded full website platform rollout and e-commerce launch; built end-to-end analytics tracking delivering <strong>147% digital customer base growth</strong>; owned digital channels for 7–8 webinars and flagship events including Innovation Summit (2,000+ attendees)</li>
+          <li><strong>Marketing Lead:</strong> Led platform governance and digital campaign coordination across Vietnam and Cambodia; partnered with Sales and Distribution teams contributing to <strong>US$50,000</strong> in sales in one quarter</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Jun 2021 — Aug 2022</div>
+        <div class="timeline-role">Digital Marketing Executive</div>
+        <div class="timeline-company">Publicis Groupe · Red Bull Vietnam</div>
+        <ul class="timeline-bullets">
+          <li>Managed website content governance, SEO strategy, and digital campaign execution — achieving <strong>#1 Top-of-Mind</strong> awareness among target consumers</li>
+          <li>Built analytics and social listening workflows to monitor brand performance, surface insights, and drive content optimisation decisions</li>
+          <li>Coordinated Technology, Marketing, and agency teams to deliver integrated campaigns on schedule and within budget</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Capabilities</p>
+    <h2 class="section-title">What I bring to Manulife.</h2>
+
+    <div class="skills-section-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Analytics & Performance Optimization</div>
+        <span class="skill-tag highlight">Google Analytics 4 (GA4)</span>
+        <span class="skill-tag highlight">Adobe Analytics</span>
+        <span class="skill-tag highlight">Google Tag Manager</span>
+        <span class="skill-tag highlight">Looker Studio</span>
+        <span class="skill-tag highlight">Google Search Console</span>
+        <span class="skill-tag">Microsoft Power BI</span>
+        <span class="skill-tag">Dashboard Development</span>
+        <span class="skill-tag">KPI Monitoring</span>
+        <span class="skill-tag">Funnel Analysis</span>
+        <span class="skill-tag">CRO</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">SEO & Digital Growth</div>
+        <span class="skill-tag highlight">Technical SEO</span>
+        <span class="skill-tag highlight">On-page SEO</span>
+        <span class="skill-tag highlight">Keyword Strategy</span>
+        <span class="skill-tag">Organic Growth</span>
+        <span class="skill-tag">Search Performance Optimization</span>
+        <span class="skill-tag">Google Ads</span>
+        <span class="skill-tag">Digital Campaign Performance</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Website & Digital Platform Management</div>
+        <span class="skill-tag highlight">Website Governance</span>
+        <span class="skill-tag highlight">CMS Content Management</span>
+        <span class="skill-tag highlight">Website QA & Testing</span>
+        <span class="skill-tag">Content Lifecycle Management</span>
+        <span class="skill-tag">Landing Page Management</span>
+        <span class="skill-tag">Customer Journey Optimization</span>
+        <span class="skill-tag">Issue Resolution</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Stakeholder & Project Management</div>
+        <span class="skill-tag highlight">Cross-functional Collaboration</span>
+        <span class="skill-tag highlight">Product Launch Management</span>
+        <span class="skill-tag highlight">Marketing & Technology Coordination</span>
+        <span class="skill-tag">Agile Project Coordination</span>
+        <span class="skill-tag">Executive Reporting</span>
+        <span class="skill-tag">Vendor & Agency Management</span>
+      </div>
+    </div>
+
+    <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--manulife-green);margin:28px 0 14px;">Technical Tools</p>
+    <div class="tools-row">
+      <div class="tool-chip"><div class="tool-dot"></div>GA4</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Adobe Analytics</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Google Tag Manager</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Looker Studio</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Google Search Console</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Google Ads</div>
+      <div class="tool-chip"><div class="tool-dot"></div>SQL (Databricks)</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Microsoft Power BI</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Microsoft Excel</div>
+      <div class="tool-chip"><div class="tool-dot"></div>CMS Platforms</div>
+      <div class="tool-chip"><div class="tool-dot"></div>SEO Tools</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Microsoft Office</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="container">
+    <div class="cta-section">
+      <h2>Ready to own Manulife's website platform.</h2>
+      <p>I'd love to discuss how my background in website analytics, SEO, and cross-functional platform management aligns with what your team is building.</p>
+      <a href="mailto:dangnhatha.work@gmail.com?subject=Manulife%20—%20Growth%20Marketing%20Specialist%20Role" class="cta-btn">Get in touch →</a>
+      <p class="cta-contact">(+84) 946 015 893 · dangnhatha.work@gmail.com · Ho Chi Minh City</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Dang Nhat Ha · Growth Marketing Specialist & Website Platform Owner · Built for Manulife Vietnam, 2026</p>
+</footer>
+
+</body>
+</html>
